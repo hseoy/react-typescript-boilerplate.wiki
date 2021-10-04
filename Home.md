@@ -29,6 +29,30 @@ $ yarn add -D webpack webpack-cli webpack-dev-server webpack-merge
 
 `webpack-merge` 패키지는 두 웹팩 설정을 병합(merge)하여 적용할 수 있도록 하며 여기서는 공통 설정과 모드(development/production)에 따른 설정을 병합하여 모드에 따라 다른 설정을 사용하기 위한 목적으로 사용합니다. 
 
+패키지를 설치하고 나면 프로젝트의 root 경로 바로 아래에 `webpack.config.js` 파일을 생성하고 아래의 내용을 작성해줍니다.
+
+```js
+const { merge } = require('webpack-merge');
+
+// 공통으로 사용할 설정
+const common = require('./webpack/webpack.config.common');
+// development mode일 때 적용할 추가 설정
+const developmentConfig = require('./webpack/webpack.config.dev');
+// production mode일 때 적용할 추가 설정
+const productionConfig = require('./webpack/webpack.config.prod');
+
+module.exports = (_env, argv) => {
+  // 만약 mode가 development이면 공통 설정과 developmentConfig를 병합하고 아니라면 productionConfig와 병합
+  const isDevelopment = argv.mode === 'development';
+  const config = isDevelopment ? developmentConfig : productionConfig;
+  return merge(common, config);
+};
+```
+
+webpack의 기본 설정 파일 경로는 `./webpack.config.js`입니다. 해당 경로에 webpack 설정을 작성하면 해당 설정대로 webpack이 동작하게 됩니다. 위 설정 코드는 `argv.mode`에 따라 각기 다른 설정을 적용하기 위한 코드로 실질적인 설정 코드는 없이 분기처리만 해주고 있습니다. CLI에서 환경 변수나 argument들을 넘겨줄 수 있는 데 이러한 값을 설정 파일에서 가져오기 위해서는 함수 형태로 export 하게 되면 첫 번째 인자로 환경변수, 두 번째 인자로 CLI argument들을 받게 됩니다.
+
+// @ 현재 작성 중
+
 ### 3. webpack loader 설정
 
 #### 3-1. style 관련 webpack loader 설치 및 적용
