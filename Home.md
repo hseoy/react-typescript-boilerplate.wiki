@@ -4,7 +4,7 @@
 
 ```
 $ yarn init
-```
+``` 
 
 2. webpack 관련 패키지 설치
 
