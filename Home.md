@@ -35,11 +35,11 @@ $ yarn add -D webpack webpack-cli webpack-dev-server webpack-merge
 const { merge } = require('webpack-merge');
 
 // 공통으로 사용할 설정
-const common = require('./webpack/webpack.config.common');
+const common = require('./webpack/webpack.common');
 // development mode일 때 적용할 추가 설정
-const developmentConfig = require('./webpack/webpack.config.dev');
+const developmentConfig = require('./webpack/webpack.dev');
 // production mode일 때 적용할 추가 설정
-const productionConfig = require('./webpack/webpack.config.prod');
+const productionConfig = require('./webpack/webpack.prod');
 
 module.exports = (_env, argv) => {
   // 만약 mode가 development이면 공통 설정과 developmentConfig를 병합하고 아니라면 productionConfig와 병합
