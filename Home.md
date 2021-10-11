@@ -59,7 +59,27 @@ webpack의 기본 설정 파일 경로는 `./webpack.config.js`입니다. 해당
 
 #### 2-2. mode 별 webpack 설정 파일 작성
 
-이제 webpack.config.js에서 require하고 있는 `webpack/` 설정 파일들을 작성해야 합니다. 
+이제 webpack.config.js에서 require하고 있는 `webpack/` 설정 파일들을 작성해야 합니다. 가장 기본적으로 공통 설정을 아래와 같이 작성해줍니다. entry point가 될 파일과 빌드 경로에 대한 설정 뿐 아니라 확장자가 없는 파일에 대한 확장자 해석 순서까지 지정해주었습니다.
+
+```js
+'use strict';
+
+const path = require('path');
+
+module.exports = {
+  // entry point 설정
+  entry: './src/index.tsx',
+  output: {
+    // 빌드 경로 설정
+    path: path.resolve(__dirname, '../build'),
+  },
+  resolve: {
+    // 확장자가 포함되지 않은 파일에 대해서 아래의 확장자 순서로 해석합니다.
+    // https://webpack.kr/configuration/resolve/#resolveextensions
+    extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
+  },
+};
+```
 
 ### 3. webpack loader 설정
 
