@@ -22,6 +22,8 @@ $ yarn init
 
 ### 2. webpack 초기 설정
 
+#### 2-1. webpack 관련 패키지 설치 및 webpack.config.js 작성
+
 ```bash
 # webpack 관련 패키지 설치
 $ yarn add -D webpack webpack-cli webpack-dev-server webpack-merge
