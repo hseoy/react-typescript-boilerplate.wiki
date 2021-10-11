@@ -75,7 +75,7 @@ module.exports = {
   },
   resolve: {
     // 확장자가 포함되지 않은 파일에 대해서 아래의 확장자 순서로 해석합니다.
-    // https://webpack.kr/configuration/resolve/#resolveextensions
+    // 참고 : https://webpack.kr/configuration/resolve/#resolveextensions
     extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
   },
 };
