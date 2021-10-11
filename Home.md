@@ -34,6 +34,8 @@ $ yarn add -D webpack webpack-cli webpack-dev-server webpack-merge
 패키지를 설치하고 나면 프로젝트의 root 경로 바로 아래에 `webpack.config.js` 파일을 생성하고 아래의 내용을 작성해줍니다.
 
 ```js
+'use strict';
+
 const { merge } = require('webpack-merge');
 
 // 공통으로 사용할 설정
