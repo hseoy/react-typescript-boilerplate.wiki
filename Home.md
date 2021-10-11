@@ -55,6 +55,10 @@ webpack의 기본 설정 파일 경로는 `./webpack.config.js`입니다. 해당
 
 `webpack --mode=development`와 같이 `mode` argument를 설정해주면 분기되어 설정이 적용됩니다.
 
+#### 2-2. mode 별 webpack 설정 파일 작성
+
+이제 webpack.config.js에서 require하고 있는 `webpack/` 설정 파일들을 작성해야 합니다. 
+
 ### 3. webpack loader 설정
 
 #### 3-1. style 관련 webpack loader 설치 및 적용
