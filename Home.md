@@ -61,6 +61,8 @@ webpack의 기본 설정 파일 경로는 `./webpack.config.js`입니다. 해당
 
 이제 webpack.config.js에서 require하고 있는 `webpack/` 설정 파일들을 작성해야 합니다. 가장 기본적으로 공통 설정을 아래와 같이 작성해줍니다. entry point가 될 파일과 빌드 경로에 대한 설정 뿐 아니라 확장자가 없는 파일에 대한 확장자 해석 순서까지 지정해주었습니다.
 
+- [resolve.extensions 속성 참고](https://webpack.kr/configuration/resolve/#resolveextensions)
+
 ```js
 'use strict';
 
