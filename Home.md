@@ -105,9 +105,42 @@ module.exports = {
 };
 ```
 
+여기까지 작성을 하게 되면 어느 정도 된 것 같지만 사실 이것만으로는 자바스크립트를 제외한 타입스크립트나 다른 확장자의 파일들을 사용할 수 없습니다. 별도의 loader 설정을 추가적으로 작업을 해주어야 하므로 계속해서 설정 작업을 이어가도록 하겠습니다.
+
 ### 3. webpack loader 설정
 
-#### 3-1. style 관련 webpack loader 설치 및 적용
+로더Loader는 웹팩에서 자바스크립트 파일 외의 리소스(HTML, CSS, Font, TypeScript 등)을 변환할 수 있도록 도와줍니다. 특정 확장자에 특정 loader를 연결해주면 해당 확장자의 파일을 해석할 때 해당 loader가 변환 작업을 처리하도록 하여 loader만 있다면 다른 여러 확장자의 파일들을 번들링할 수 있습니다. 
+
+#### 3-1. TypeScript 관련 webpack loader 설치 및 적용
+
+```bash
+# TypeScript 및 관련 loader 설치
+$ yarn add -D typescript ts-loader
+```
+
+TypeScript를 사용하기 위해 loader를 설치했으면 `.ts` 확장자를 지닌 TypeScript 파일을 해석할 때 해당 loader를 사용하라는 설정을 webpack 설정 파일에 추가해줘야 합니다. TypeScript 관련 설정은 development 모드나 production 모드나 동일할 것이므로 `webpack.common.js`에 추가해줍니다.
+
+```js
+// ... 생략
+
+module.exports = {
+  entry: '...',
+  output: { /* ... */ },
+  // 추가해야 하는 부분의 시작
+  modules: {
+    rules: [
+      {
+        test: /\.(js|jsx|ts|tsx)$/,
+        use: ['ts-loader']
+      }
+    ]
+  },
+  // 추가해야 하는 부분의 끝
+  resolve: { /* ... */ },
+};
+```
+
+#### 3-2. style 관련 webpack loader 설치 및 적용
 
 ```bash
 # style 관련 loader 설치
