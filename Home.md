@@ -140,6 +140,20 @@ module.exports = {
 };
 ```
 
+여기까지만 설정해도 webpack이 TypeScript 파일을 불러오기 위한 준비는 끝이지만 한 가지 더 설정을 해주면 좋은 것이 있습니다. 바로 Babel입니다. Babel은 브라우저 호환성을 위해 최신 문법으로 작성된 코드를 하위 버전의 문법으로 변환하는 컴파일러입니다. 이전 브라우저에서도 최신 문법으로 작성한 코드를 사용하기 위해서는 하위 버전의 문법으로 변환해서 호환성을 맞춰줘야 하는 데 이러한 작업을 도와주는 도구가 Babel입니다.
+
+Webpack에서 빌드할 때 Babel Loader를 사용하면 코드를 불러오면서 최신 문법을 하위 버전의 문법으로 변환해주기 때문에 여기서는 이를 위한 설정을 진행하도록 하겠습니다. 먼저 Babel과 관련 Loader에 대한 패키지들을 설치해줍니다.
+
+```bash
+# Babel & Babel Preset 설치
+$ yarn add -D @babel/core @babel/preset-env @babel/preset-react @babel/preset-typescript
+
+# Babel Loader 설치
+$ yarn add -D babel-loader
+```
+
+// 작성중
+
 #### 3-2. style 관련 webpack loader 설치 및 적용
 
 ```bash
