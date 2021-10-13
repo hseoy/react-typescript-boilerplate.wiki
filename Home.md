@@ -152,7 +152,21 @@ $ yarn add -D @babel/core @babel/preset-env @babel/preset-react @babel/preset-ty
 $ yarn add -D babel-loader
 ```
 
-그 다음으로는 Babel의 설정 파일을 추가해줘야 합니다.
+그 다음으로는 Babel의 설정 파일을 추가해줘야 합니다. 현재 사용할 Babel Preset들을 명시해줍니다. 
+
+```js
+// .babelrc
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      { "targets": "> 1%, not dead" }
+    ],
+    "@babel/react",
+    "@babel/typescript"
+  ]
+}
+```
 
 #### 3-2. style 관련 webpack loader 설치 및 적용
 
