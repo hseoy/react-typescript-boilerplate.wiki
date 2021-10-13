@@ -83,6 +83,28 @@ module.exports = {
 };
 ```
 
+공통 설정을 작성해주었으면 각 모드별 다른 설정을 적용하기 위한 `webpack.dev.js`와 `webpack.prod.js`를 생성해줍니다. 여기서는 가장 기본적인 mode 값만 지정을 해주고 이후에 추가 설정을 하도록 하겠습니다.
+
+- webpack.dev.js
+
+```js
+'use strict';
+
+module.exports = {
+  mode: 'development',
+};
+```
+
+- webpack.prod.js
+
+```js
+'use strict';
+
+module.exports = {
+  mode: 'production',
+};
+```
+
 ### 3. webpack loader 설정
 
 #### 3-1. style 관련 webpack loader 설치 및 적용
