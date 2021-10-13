@@ -168,6 +168,17 @@ $ yarn add -D babel-loader
 }
 ```
 
+마지막으로는 `webpack.common.js`에서 `ts-loader` 앞에 `babel-loader`를 추가해줍니다. Loader는 오른쪽에서 왼쪽 순으로 실행되는 데 지금 설정은 TypeScript를 JavaScript로 변환한 후에 Babel을 사용해 하위 버전의 문법으로 다시 변환하게 됩니다.
+
+```js
+// ... 생략
+{
+    test: /\.(js|jsx|ts|tsx)$/,
+    use: ['babel-loader', 'ts-loader']
+}
+// ... 생략
+```
+
 #### 3-2. style 관련 webpack loader 설치 및 적용
 
 ```bash
