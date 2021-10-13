@@ -152,7 +152,7 @@ $ yarn add -D @babel/core @babel/preset-env @babel/preset-react @babel/preset-ty
 $ yarn add -D babel-loader
 ```
 
-// 작성중
+그 다음으로는 Babel의 설정 파일을 추가해줘야 합니다.
 
 #### 3-2. style 관련 webpack loader 설치 및 적용
 
