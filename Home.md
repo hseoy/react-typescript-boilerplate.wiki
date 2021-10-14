@@ -290,8 +290,6 @@ module.exports = {
         loader: 'url-loader',
         options: {
           limit: imageInlineSizeLimit,
-          // 이미지 파일의 경로를 지정
-          name: 'static/media/[name].[hash:8].[ext]',
         },
       },
     ]
