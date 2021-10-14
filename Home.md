@@ -20,6 +20,12 @@ $ yarn init
 }
 ```
 
+그 다음에는 가장 기본적인 react 관련 패키지들을 설치해줍니다.
+
+```bash
+$ yarn add -D react react-dom
+```
+
 ### 2. webpack 초기 설정
 
 #### 2-1. webpack 관련 패키지 설치 및 webpack.config.js 작성
