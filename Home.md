@@ -330,7 +330,7 @@ module.exports = {
 `HTMLWebpackPlugin`은 해당 html 파일 내의 body 태그 밑에 script 태그를 사용해서 webpack 번들링 파일들을 포함시킵니다. 여기서는 index.html에 빌드된 파일들을 추가하기 위해 사용하도록 하겠습니다.
 
 ```bash
-HTML 관련 plugin 설치
+# HTML 관련 plugin 설치
 $ yarn add -D html-webpack-plugin
 ```
 
