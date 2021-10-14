@@ -318,4 +318,37 @@ module.exports = {
 
 ### 4. webpack plugin 설정
 
-// @TODO
+plugin이란 webpack의 기본적인 동작에 추가적인 기능을 사용하기 위한 것으로 위에서 사용한 `mini-css-extract-plugin` 등이 plugin에 속합니다.
+
+#### 4-1. HTML 관련 플러그인으로 index.html 설정하기
+
+`HTMLWebpackPlugin`은 해당 html 파일 내의 body 태그 밑에 script 태그를 사용해서 webpack 번들링 파일들을 포함시킵니다. 여기서는 index.html에 빌드된 파일들을 추가하기 위해 사용하도록 하겠습니다.
+
+```bash
+HTML 관련 plugin 설치
+$ yarn add -D html-webpack-plugin
+```
+
+패키지를 설치하고 나면 `webpack.common.js`을 아래와 같이 작성해줍니다.
+
+```js
+'use strict';
+
+// ... 생략
+
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = {
+  // ... 생략
+  
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: './public/index.html',
+      filename: 'index.html',
+    }),
+  ],
+  // ... 생략
+};
+```
+
+이렇게 설정하게 되면 빌드 후에 나온 스크립트 파일들이 script 태그를 통해서 index.html에 추가되게 됩니다.
