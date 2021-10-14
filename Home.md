@@ -24,6 +24,7 @@ $ yarn init
 
 ```bash
 $ yarn add react react-dom
+$ yarn add -D @types/react @types/react-dom
 ```
 
 ### 2. webpack 초기 설정
@@ -387,4 +388,46 @@ module.exports = {
   ],
   "include": ["./src/**/*", "@type", "__tests__"]
 }
+```
+
+### 5. 기본 코드 작성
+
+이제 간단한 샘플 앱을 작성해보도록 하겠습니다. `public/index.html`, `src/index.tsx`, `src/App.tsx`를 생성해주고 아래의 내용들을 작성해줍니다.
+
+- public/index.html
+
+```html
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React App</title>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
+```
+
+- src/index.tsx
+
+```tsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+
+ReactDOM.render(<App />, document.getElementById('root'));
+```
+
+- src/App.tsx
+
+```tsx
+import React, { FC } from "react";
+
+const App: FC = () => {
+  return <h1>Hello World</h1>;
+};
+
+export default App;
 ```
