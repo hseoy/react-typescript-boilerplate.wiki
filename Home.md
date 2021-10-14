@@ -83,7 +83,7 @@ module.exports = {
 };
 ```
 
-공통 설정을 작성해주었으면 각 모드별 다른 설정을 적용하기 위한 `webpack.dev.js`와 `webpack.prod.js`를 생성해줍니다. 여기서는 가장 기본적인 mode 값만 지정을 해주고 이후에 추가 설정을 하도록 하겠습니다.
+공통 설정을 작성해주었으면 각 모드별 다른 설정을 적용하기 위한 `webpack.dev.js`와 `webpack.prod.js`를 생성해줍니다. 여기서는 가장 기본적인 mode 값과 파일 이름을 지정해주었습니다.
 
 - webpack.dev.js
 
@@ -91,17 +91,25 @@ module.exports = {
 'use strict';
 
 module.exports = {
-  mode: 'development',
+  mode: 'development',  
+  output: {
+    filename: 'static/js/build.js',
+  },
 };
 ```
 
 - webpack.prod.js
+
+production 모드에서는 새롭게 빌드했을 때 브라우저의 캐시가 동작하지 않도록 하기 위해 파일의 이름과 더불어 8자리의 `contenthash`를 포함시켰습니다.
 
 ```js
 'use strict';
 
 module.exports = {
   mode: 'production',
+  output: {
+    filename: 'static/js/[name].[contenthash:8].js',
+  },
 };
 ```
 
