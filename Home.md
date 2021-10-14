@@ -165,6 +165,8 @@ module.exports = {
       {
         test: /\.(js|jsx|ts|tsx)$/,
         use: ['ts-loader']
+        // node_modules 내의 코드는 제외하기 위한 목적
+        exclude: /node_modules/,
       }
     ]
   },
