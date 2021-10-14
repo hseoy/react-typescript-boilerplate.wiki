@@ -233,3 +233,7 @@ module.exports = {
   ],
 };
 ```
+
+#### 3-3. 이미지 관련 webpack loader 설치 및 적용
+
+// @TODO
