@@ -356,3 +356,35 @@ module.exports = {
 ```
 
 이렇게 설정하게 되면 빌드 후에 나온 스크립트 파일들이 script 태그를 통해서 index.html에 추가되게 됩니다.
+
+### 5. 타입스크립트 tsconfig.json 추가
+
+타입스크립트를 위한 `tsconfig.json`을 생성합니다.
+
+```json
+{
+  "compilerOptions": {
+    "target": "es5",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "noResolve": false,
+    "noImplicitAny": false,
+    "removeComments": false,
+    "sourceMap": true,
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "allowSyntheticDefaultImports": true,
+    "keyofStringsOnly": true,
+    "baseUrl": ".",
+  },
+  "typeRoots": ["node_modules/@types", "src/@types"],
+  "exclude": [
+    "node_modules",
+    "build",
+    "scripts",
+    "webpack",
+    "./node_modules/**/*"
+  ],
+  "include": ["./src/**/*", "@type", "__tests__"]
+}
+```
