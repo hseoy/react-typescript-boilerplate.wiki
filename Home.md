@@ -125,6 +125,9 @@ module.exports = {
 
 module.exports = {
   mode: 'development',
+  output: {
+    filename: 'static/js/build.js',
+  },
   devServer: {
     static: path.join(__dirname, '../build'),
     port: 8080,
@@ -227,6 +230,9 @@ development 모드에서는 빠른 개발 속도가 더 중요하기 때문에 �
 
 module.exports = {
   mode: 'development',
+  output: {
+    filename: 'static/js/build.js',
+  },
   module: {
     rules: [
       {
@@ -247,6 +253,9 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = {
   mode: 'production',
+  output: {
+    filename: 'static/js/[name].[contenthash:8].js',
+  },
   module: {
     rules: [
       {
