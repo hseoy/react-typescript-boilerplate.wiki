@@ -436,3 +436,14 @@ export default App;
 
 package.json에 아래와 같이 빌드를 위한 스크립트 명령을 추가해주고 실행해보면 잘 실행되는 것을 확인할 수 있습니다.
 
+```json
+// ... 생략
+"scripts": {
+  "dev": "webpack serve --mode development",
+  "build": "webpack --mode production --progress"
+},
+// ... 생략
+```
+
+![스크린샷](https://user-images.githubusercontent.com/75124422/137270435-e1aed10e-c80d-4f6e-ad26-9cb50deb9fdc.PNG)
+
