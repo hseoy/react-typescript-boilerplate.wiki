@@ -189,3 +189,47 @@ $ yarn add -D css-loader style-loader mini-css-extract-plugin
 `css-loader` 패키지는 CSS 파일을 불러오기 위한 loader이고 `style-loader` 패키지는 이렇게 불러온 CSS 스타일을 `<style></style>` 태그 하위로 삽입하는 loader입니다. 그리고 `mini-css-extract-plugin`은 `style-loader`와 다르게 불러온 CSS 스타일을 별도의 파일로 추출하여 삽입하는 플러그인이며 loader가 포함되어 있어 해당 loader를 사용하면 됩니다. `style-loader`와 `mini-css-extract-plugin`은 서로 동작이 다르기 때문에 함께 사용하면 안됩니다. 
 
 development 모드에서는 빠른 개발 속도가 더 중요하기 때문에 개발 시 자주 바뀌는 스타일을 반영하는 데 있어 빠르게 동작하는 `style-loader`가 적합하고 반면 production 모드에서는 CSS 스타일 파일을 별도의 파일로 분리하여 초기 로딩 시 필요한 스타일만 불러오도록 하는 `mini-css-extract-plugin`이 적합합니다. 그렇기에 여기서는 development 모드일 때는 `style-loader`를 사용하고 production 모드일 때는 `mini-css-extract-plugin`을 사용하도록 설정하도록 하겠습니다.
+
+먼저 `webpack.dev.js`에 `style-loader`를 적용해줍니다.
+
+```js
+'use strict';
+
+module.exports = {
+  mode: 'development',
+  module: {
+    rules: [
+      {
+        test: /\.css$/i,
+        use: ['style-loader', 'css-loader',],
+      },
+    ],
+  },
+};
+```
+
+그 다음은 `mini-css-extract-plugin`을 `webpack.prod.js`에 적용해줍니다.
+
+```js
+'use strict';
+
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+
+module.exports = {
+  mode: 'production',
+  module: {
+    rules: [
+      {
+        test: /\.css$/i,
+        use: [
+          MiniCssExtractPlugin.loader,
+          'css-loader',
+        ],
+      },
+    ],
+  },
+  plugins: [
+    new MiniCssExtractPlugin(),
+  ],
+};
+```
