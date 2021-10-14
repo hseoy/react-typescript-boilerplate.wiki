@@ -315,3 +315,7 @@ module.exports = {
   resolve: {/* ... */ },
 };
 ```
+
+### 4. webpack plugin 설정
+
+// @TODO
