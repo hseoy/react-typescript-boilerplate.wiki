@@ -208,7 +208,7 @@ module.exports = {
 };
 ```
 
-그 다음은 `mini-css-extract-plugin`을 `webpack.prod.js`에 적용해줍니다.
+그 다음은 `mini-css-extract-plugin`을 `webpack.prod.js`에 적용해줍니다. `mini-css-extract-plugin`은 플러그인이므로 plugin에 명시를 해주고 `MiniCssExtractPlugin.loader`를 `css-loader` 앞에 추가해줍니다. 
 
 ```js
 'use strict';
