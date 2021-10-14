@@ -267,9 +267,8 @@ $ yarn add -D url-loader
 
 다른 loader들과 마찬가지로 이미지 파일들과 `url-loader`를 연결해주는 데 여기서는 환경변수로 이미지의 사이즈를 받아 해당 사이즈 미만일 경우 문자열로 삽입하도록 하였습니다.
 
-최적화에 대해서는 후에 추가할 예정이므로 일단은 `webpack.common.js`에 추가해줍니다.
-
 ```js
+// webpack.common.js
 'use strict';
 
 const path = require('path');
