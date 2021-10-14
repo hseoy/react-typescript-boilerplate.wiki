@@ -160,7 +160,7 @@ $ yarn add -D babel-loader
   "presets": [
     [
       "@babel/preset-env",
-      { "targets": "> 1%, not dead" }
+      { "targets": "> 1%, not dead" } // 1% 이상 사용되고 죽지 않은 브라우저를 대상
     ],
     "@babel/react",
     "@babel/typescript"
