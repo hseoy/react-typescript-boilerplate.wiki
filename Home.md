@@ -320,7 +320,7 @@ module.exports = {
 
 plugin이란 webpack의 기본적인 동작에 추가적인 기능을 사용하기 위한 것으로 위에서 사용한 `mini-css-extract-plugin` 등이 plugin에 속합니다.
 
-#### 4-1. HTML 관련 플러그인으로 index.html 설정하기
+#### 4-1. (필수) HTML 관련 플러그인으로 index.html 설정하기
 
 `HTMLWebpackPlugin`은 해당 html 파일 내의 body 태그 밑에 script 태그를 사용해서 webpack 번들링 파일들을 포함시킵니다. 여기서는 index.html에 빌드된 파일들을 추가하기 위해 사용하도록 하겠습니다.
 
