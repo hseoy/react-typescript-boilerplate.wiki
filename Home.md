@@ -195,8 +195,8 @@ $ yarn add -D babel-loader
 ```js
 // ... 생략
 {
-    test: /\.(js|jsx|ts|tsx)$/,
-    use: ['babel-loader', 'ts-loader']
+  test: /\.(js|jsx|ts|tsx)$/,
+  use: ['babel-loader', 'ts-loader']
 }
 // ... 생략
 ```
@@ -258,4 +258,26 @@ module.exports = {
 
 #### 3-3. 이미지 관련 webpack loader 설치 및 적용
 
-// @TODO
+```bash
+# 이미지 관련 loader 설치
+$ yarn add -D url-loader
+```
+
+`url-loader`는 이미지 파일들을 불러오는 데 특정 사이즈 미만일 경우 base64 포맷으로 인코딩해 별도의 파일이 아니라 문자열로 삽입합니다. 파일 사이즈가 작을 경우에는 별도의 파일로 분리하여 불러오는 것보다 문자열로 삽입하는 것이 더 효율적일 수 있기 때문에 이러한 방식을 사용합니다.
+
+다른 loader들과 마찬가지로 이미지 파일들과 `url-loader`를 연결해주는 데 여기서는 환경변수로 이미지의 사이즈를 받아 해당 사이즈 미만일 경우 문자열로 삽입하도록 하였습니다.
+
+최적화에 대해서는 후에 추가할 예정이므로 일단은 `webpack.common.js`에 추가해줍니다.
+
+```js
+// ... 생략
+{
+  test: /\.(bmp|gif|jpe?g|png|svg)$/i,
+  loader: 'url-loader',
+  options: {
+    limit: imageInlineSizeLimit,
+    name: 'static/media/[name].[hash:8].[ext]',
+  },
+},
+// ... 생략
+```
