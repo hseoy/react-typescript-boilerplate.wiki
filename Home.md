@@ -108,7 +108,26 @@ module.exports = {
 
 #### 2-3. webpack-dev-server 설정
 
-// @TODO
+코드를 변경된 사항을 반영해야 할 때 매번 전체 코드를 빌드하고 실행한다면 매우매우 불편할 것입니다. `webpack-dev-server`를 사용하게 되면 변경된 부분만 업데이트되기 때문에 매우 편리하고 적용 역시 간단해서 개발 과정에서 거의 필수적으로 사용합니다. 
+
+패키지 설치는 위에서 이미 수행했으므로 설정 파일만 수정할 건데, `webpack-dev-server`는 development 모드일 때만 필요할 것이므로 `webpack.dev.js`에 설정을 추가하도록 하겠습니다.
+
+```js
+'use strict';
+
+module.exports = {
+  mode: 'development',
+  devServer: {
+    static: path.join(__dirname, '../build'),
+    port: 8080,
+    historyApiFallback: true,
+  },
+};
+```
+
+`devServer`라는 속성을 통해 `webpack-dev-server`의 설정을 지정할 수 있습니다. 먼저 `static`은 정적 파일들의 경로를 설정하는 속성으로 빌드된 파일들이 `../build`에 위치하므로 해당 경로로 지정을 해주었습니다. `port`는 개발 서버의 실행 포트 번호를 지정할 수 있으며 `historyApiFallback`은 잘못된 URL로 요청을 보냈을 때 `index.html`을 응답하도록 설정할 것인지에 대한 속성입니다. 
+
+React를 사용할 때 URL 변경에 따른 처리를 서버 쪽에서 하는 것이 아니라 클라이언트 측에서 URL을 확인하여 어떤 페이지를 보여줄 지 결정하기 때문에 모든 URL 요청에 대해서 `index.html`을 응답해줘야 합니다. 그래서  `true`로 설정해주었습니다. 그래서 `historyApiFallback` 속성에 대해 `true`로 설정해주었습니다. 
 
 ### 3. webpack loader 설정
 
