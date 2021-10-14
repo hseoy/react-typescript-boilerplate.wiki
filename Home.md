@@ -390,7 +390,7 @@ module.exports = {
 }
 ```
 
-### 5. 기본 코드 작성
+### 6. 기본 코드 작성
 
 이제 간단한 샘플 앱을 작성해보도록 하겠습니다. `public/index.html`, `src/index.tsx`, `src/App.tsx`를 생성해주고 아래의 내용들을 작성해줍니다.
 
