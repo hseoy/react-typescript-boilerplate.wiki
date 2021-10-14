@@ -270,14 +270,32 @@ $ yarn add -D url-loader
 최적화에 대해서는 후에 추가할 예정이므로 일단은 `webpack.common.js`에 추가해줍니다.
 
 ```js
-// ... 생략
-{
-  test: /\.(bmp|gif|jpe?g|png|svg)$/i,
-  loader: 'url-loader',
-  options: {
-    limit: imageInlineSizeLimit,
-    name: 'static/media/[name].[hash:8].[ext]',
+'use strict';
+
+const path = require('path');
+
+// IMAGE_INLINE_SIZE_LIMIT라는 환경변수 사용
+const imageInlineSizeLimit = process.env.IMAGE_INLINE_SIZE_LIMIT
+  ? parseInt(process.env.IMAGE_INLINE_SIZE_LIMIT)
+  : 1024 * 10;
+
+module.exports = {
+  entry: '...',
+  output: { /* ... */ },
+  modules: {
+    rules: [
+      { /* ... */ },
+      {
+        test: /\.(bmp|gif|jpe?g|png|svg)$/i,
+        loader: 'url-loader',
+        options: {
+          limit: imageInlineSizeLimit,
+          // 이미지 파일의 경로를 지정
+          name: 'static/media/[name].[hash:8].[ext]',
+        },
+      },
+    ]
   },
-},
-// ... 생략
+  resolve: {/* ... */ },
+};
 ```
